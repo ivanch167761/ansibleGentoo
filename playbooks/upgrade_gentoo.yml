@@ -1,0 +1,20 @@
+---
+- name: Upgrade Gentoo system
+  hosts: gentoo
+  become: true
+  tasks:
+    - name: Sync Portage tree
+      command: emerge --sync
+      changed_when: false
+    - name: Upgrade installed packages
+      command: emerge -uDNav @world
+      changed_when: false
+    - name: Clean unused dependencies
+      command: emerge --depclean
+      changed_when: false
+    - name: rebuild brocken packages
+      command: revdep-rebuild --ignore
+      changed_when: false
+    - name: Update environment
+      shell: env-update && source /etc/profile
+      changed_when: false
